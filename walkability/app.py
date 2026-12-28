@@ -29,6 +29,19 @@ def _ask_execution_mode() -> str:
         print("Invalid option. Choose 1, 2, 3, or 4.")
 
 
+def _select_locations_for_mode1() -> list:
+    while True:
+        print("\nSelect location scope:")
+        print("0 - ALL LOCATIONS")
+        print("1 - ONE LOCATION (choose from list)")
+        choice = input("Enter option [0-1]: ").strip()
+        if choice == '0':
+            return select_locations(allow_all=True, force_all=True)
+        if choice == '1':
+            return select_locations(allow_all=False)
+        print("Invalid option. Choose 0 or 1.")
+
+
 def _build_profiles_to_run(walking_profiles: dict) -> list:
     profile_execution_order = ['average_adult', 'elderly', 'athlete']
     profiles_to_run = []
@@ -444,7 +457,7 @@ def run_cli() -> None:
 
     execution_mode = _ask_execution_mode()
     if execution_mode == '1':
-        selected_locations = select_locations(allow_all=True)
+        selected_locations = _select_locations_for_mode1()
     elif execution_mode == '2':
         selected_locations = select_locations(allow_all=False)
     elif execution_mode == '3':
