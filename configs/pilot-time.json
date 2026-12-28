@@ -1,0 +1,26 @@
+{
+  "stage": "pilot",
+  "id": "pilot-time",
+  "comparison": "time",
+  "instances": [
+    [
+      "av_paulista",
+      "average_adult"
+    ]
+  ],
+  "methods": [
+    "ILS",
+    "GRASP",
+    "BRKGA",
+    "PSO"
+  ],
+  "budgets": [
+    100
+  ],
+  "limit": 10000,
+  "seconds": 0.5,
+  "seeds": [
+    182,
+    57
+  ]
+}

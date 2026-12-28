@@ -1,0 +1,24 @@
+{
+  "id": "pilot-references",
+  "stage": "pilot",
+  "instances": [
+    [
+      "av_paulista",
+      "average_adult"
+    ]
+  ],
+  "methods": [
+    "RANDOM",
+    "LINEAR"
+  ],
+  "budgets": [
+    100
+  ],
+  "seeds": [
+    182,
+    57,
+    7217,
+    395
+  ],
+  "limit": 512
+}

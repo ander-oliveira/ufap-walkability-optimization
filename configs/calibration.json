@@ -1,0 +1,111 @@
+{
+  "stage": "proposal",
+  "id": "calibration",
+  "instances": [
+    [
+      "itajuba_centro",
+      "athlete"
+    ],
+    [
+      "itajuba_centro",
+      "average_adult"
+    ],
+    [
+      "itajuba_centro",
+      "elderly"
+    ],
+    [
+      "milao_italia",
+      "athlete"
+    ],
+    [
+      "milao_italia",
+      "average_adult"
+    ],
+    [
+      "milao_italia",
+      "elderly"
+    ]
+  ],
+  "test_areas": [
+    "av_paulista",
+    "metro_ana_rosa",
+    "shinjuku_toquio"
+  ],
+  "seeds": [
+    700001,
+    700002,
+    700003
+  ],
+  "limit": 10000,
+  "budgets": [
+    100
+  ],
+  "candidates": {
+    "ILS": [
+      {},
+      {
+        "strength": 2
+      },
+      {
+        "sample": 32
+      },
+      {
+        "steps": 15
+      },
+      {
+        "max_no_improve": 100
+      }
+    ],
+    "GRASP": [
+      {},
+      {
+        "alpha_mode": "fixed",
+        "alpha_fixed": 0.2
+      },
+      {
+        "alpha_mode": "fixed",
+        "alpha_fixed": 0.5
+      },
+      {
+        "sample": 32
+      },
+      {
+        "steps": 15
+      }
+    ],
+    "BRKGA": [
+      {},
+      {
+        "size": 150
+      },
+      {
+        "elite_size": 0.2
+      },
+      {
+        "mutant_size": 0.2
+      },
+      {
+        "inheritance": 0.7
+      }
+    ],
+    "PSO": [
+      {},
+      {
+        "size": 75
+      },
+      {
+        "c1": 0.8,
+        "c2": 0.4
+      },
+      {
+        "c3": 2,
+        "c4": 2
+      },
+      {
+        "k": 5
+      }
+    ]
+  },
+  "selection": "Minimum area-balanced mean RPD within method; ties by declared order."
+}

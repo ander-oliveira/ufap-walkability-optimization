@@ -1,0 +1,30 @@
+{
+  "stage": "pilot",
+  "id": "pilot-sensitivity",
+  "comparison": "evaluations",
+  "instances": [
+    [
+      "av_paulista",
+      "average_adult"
+    ]
+  ],
+  "methods": [
+    "ILS",
+    "GRASP",
+    "BRKGA",
+    "PSO"
+  ],
+  "budgets": [
+    25,
+    50,
+    75,
+    100,
+    150,
+    200
+  ],
+  "limit": 128,
+  "seeds": [
+    182,
+    57
+  ]
+}

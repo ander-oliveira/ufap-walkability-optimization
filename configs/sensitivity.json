@@ -1,0 +1,88 @@
+{
+  "stage": "proposal",
+  "id": "sensitivity",
+  "comparison": "evaluations",
+  "instances": [
+    [
+      "av_paulista",
+      "athlete"
+    ],
+    [
+      "av_paulista",
+      "average_adult"
+    ],
+    [
+      "av_paulista",
+      "elderly"
+    ],
+    [
+      "itajuba_centro",
+      "athlete"
+    ],
+    [
+      "itajuba_centro",
+      "average_adult"
+    ],
+    [
+      "itajuba_centro",
+      "elderly"
+    ],
+    [
+      "metro_ana_rosa",
+      "athlete"
+    ],
+    [
+      "metro_ana_rosa",
+      "average_adult"
+    ],
+    [
+      "metro_ana_rosa",
+      "elderly"
+    ],
+    [
+      "milao_italia",
+      "athlete"
+    ],
+    [
+      "milao_italia",
+      "average_adult"
+    ],
+    [
+      "milao_italia",
+      "elderly"
+    ],
+    [
+      "shinjuku_toquio",
+      "athlete"
+    ],
+    [
+      "shinjuku_toquio",
+      "average_adult"
+    ],
+    [
+      "shinjuku_toquio",
+      "elderly"
+    ]
+  ],
+  "methods": [
+    "ILS",
+    "GRASP",
+    "BRKGA",
+    "PSO"
+  ],
+  "budgets": [
+    25,
+    50,
+    75,
+    100,
+    150,
+    200
+  ],
+  "limit": 10000,
+  "seeds": [
+    182,
+    57,
+    7217,
+    395
+  ]
+}

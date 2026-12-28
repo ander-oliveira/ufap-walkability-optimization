@@ -1,0 +1,111 @@
+ALTERAÇÕES NAS METAHEURÍSTICAS POPULACIONAIS
+BRKGA e PSO por conjuntos
+
+Comparação com a versão local 4fe829f. Este documento distingue as mudanças
+na busca das mudanças na execução dos experimentos. As duas primeiras seções
+descrevem alterações que podem mudar as soluções mesmo com a mesma semente.
+
+1. BRKGA
+
+Quantidade de instalações
+Antes, o decodificador selecionava as B maiores chaves, com B igual ao
+orçamento. Agora, por padrão, uma chave adicional u determina a quantidade
+k = piso(u × (C + 1)), em que C é o menor valor entre B e o número de pares
+elegíveis de célula e tipo. O decodificador escolhe as k maiores chaves
+restantes. Se k for zero, devolve o plano vazio. A opção fixed=true volta
+a exigir B instalações, desde que haja posições suficientes.
+
+Seleção dos pais
+O primeiro pai continua vindo da elite. Antes, o sorteio do segundo pai
+excluía as últimas posições da população ordenada. Agora abrange toda a
+parte fora da elite. A opção legacy_parents=true reproduz o intervalo antigo.
+
+Decodificação e registro da solução
+A ordenação continua usando numpy.argsort. A conversão das chaves em posições
+usa os índices elegíveis da matriz completa e atribuição vetorizada. A elite
+é reaproveitada sem alterar seus genes. Antes, o valor registrado precedia a
+última geração, enquanto a matriz podia vir da geração seguinte. Agora o
+avaliador guarda juntos o valor e a cópia do plano a cada melhora, inclusive
+ao avaliar o último filho ou mutante.
+
+Parâmetros padrão preservados
+100 indivíduos, até 600 gerações, 15% de elite, 10% de mutantes e 0,50 de
+probabilidade de herdar cada gene do pai da elite. Com 0,50, os pais têm
+a mesma probabilidade de transmitir cada gene.
+
+2. PSO POR CONJUNTOS
+
+Inicialização
+Antes, cada par célula e tipo entrava com probabilidade 0,50. Isso permitia
+iniciar partículas acima do orçamento. Agora cada partícula sorteia uma
+quantidade inteira de zero a C e escolhe posições elegíveis sem reposição.
+A opção legacy_initial=true reproduz a regra de sorteio inicial anterior.
+
+Movimentos e melhores soluções
+Permanecem os componentes cognitivo e social, a inclusão por torneio e a
+remoção aleatória de elementos em comum. A cardinalidade é obtida pelo
+tamanho do conjunto atualizado. Uma posição acima do orçamento recebe
+penalidade zero e não consome uma avaliação completa de WQI.
+
+A solução vazia é avaliada uma vez como referência. Após a inicialização e
+após cada rodada de movimentos, as posições viáveis atualizam os melhores
+individuais e o melhor global. Antes, a última rodada podia terminar sem
+essa atualização. As partículas de uma rodada usam a mesma referência global.
+
+O resultado publicado é o melhor plano viável avaliado durante toda a busca.
+Isso inclui os candidatos testados dentro dos torneios. O melhor plano
+publicado pode, portanto, diferir da posição final do enxame.
+
+Parâmetros padrão preservados
+50 partículas, até 600 iterações, torneio de tamanho 7, c1 = 0,9297,
+c2 = 0,2266, c3 = 1,3086 e c4 = 2,1526.
+
+3. AVALIAÇÃO E PARADA
+
+Os dois métodos usam uma matriz binária por célula e tipo. Uma instalação
+na célula j contribui para a célula i com o peso fornecido para o trajeto
+i → j. A mudança está na leitura dos pares pelo otimizador. As matrizes de
+entrada, a geração geográfica e as fórmulas originais de WQI e CRITIC foram
+preservadas.
+
+Além do limite de gerações ou iterações, há um teto comum de avaliações
+completas por execução. O arquivo configs/main.json propõe 30.000. O piloto
+configs/pilot.json usa 512. A busca pode parar no meio de uma geração ou
+torneio, preservando a melhor solução já avaliada. As avaliações repetidas
+contam. A conferência após a gravação é contabilizada separadamente.
+O limite de tempo só se aplica quando especificado na configuração.
+
+4. PARALELISMO, SEMENTES E ARQUIVOS
+
+O BRKGA usava por padrão a primeira semente. O PSO já aceitava o lote de
+sementes por padrão. Os dois agora encaminham todas as sementes ao mesmo
+executor de ILS e GRASP. O modo individual exige uma semente explícita.
+
+A fila dinâmica distribui execuções independentes entre processos reutilizados.
+O padrão é max(1, (os.cpu_count() or 1) - 1). Cada processo limita as
+bibliotecas numéricas a uma thread. O cruzamento, a população, o enxame e
+os torneios continuam internos a uma única busca. A quantidade de processos
+não escolhe operadores, parâmetros ou limites de parada.
+
+O gerador de cada execução deriva da área, perfil, método e semente. A ordem
+de conclusão não define o sorteio. A mesma semente numérica pode gerar uma
+trajetória diferente da versão anterior. As opções históricas citadas acima
+reproduzem escolhas específicas, sem garantir reprodução integral da busca.
+
+As matrizes são mapeadas em modo de leitura. Cada execução tem diretório
+próprio por experimento, área, perfil, orçamento, método e semente. A gravação
+inclui alocação, indicadores finais, histórico de melhorias e resumo. A
+retomada verifica os arquivos e reaproveita as execuções completas e válidas.
+
+Para os mapas, seleciona-se o maior WQI total entre as sementes de cada
+método, área, perfil e orçamento. Em empate, vale a primeira execução na
+ordem do manifesto. A geração dos mapas usa os planos já gravados.
+
+Arquivos de implementação
+  metaheuristics/methods/brkga.py
+  metaheuristics/methods/pso.py
+  metaheuristics/core/solution.py
+  metaheuristics/core/evaluation.py
+  metaheuristics/core/search.py
+  metaheuristics/experiments.py
+  metaheuristics/storage.py

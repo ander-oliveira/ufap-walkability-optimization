@@ -1,0 +1,16 @@
+{
+  "source": "primary-evaluations",
+  "scenarios": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "maps": true,
+  "selection": "best_wqi",
+  "checkpoints": [
+    10000,
+    30000
+  ],
+  "existing": null
+}

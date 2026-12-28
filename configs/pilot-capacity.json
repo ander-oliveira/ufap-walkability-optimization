@@ -1,0 +1,28 @@
+{
+  "id": "pilot-capacity",
+  "stage": "pilot",
+  "instances": [
+    [
+      "av_paulista",
+      "average_adult"
+    ],
+    [
+      "milao_italia",
+      "athlete"
+    ]
+  ],
+  "methods": [
+    "ILS",
+    "GRASP",
+    "BRKGA",
+    "PSO"
+  ],
+  "budgets": [
+    100
+  ],
+  "seeds": [
+    182,
+    57
+  ],
+  "limit": 4096
+}

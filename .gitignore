@@ -1,0 +1,22 @@
+cache/
+__pycache__/
+data/cache/
+data/dem/reprojected_*.tif
+.venv/
+venv/
+mise.toml
+analysis/*
+.claude/
+docs/*.log
+docs/*.out
+docs/*.aux
+docs/*.pdf
+*.py[cod]
+Claude */
+experiments/
+.pytest_cache/
+.mplconfig/
+tests/*
+reports/pilot/*
+reports/pilot-runs.zip
+reports/enumeration.json
