@@ -23,10 +23,11 @@ def _ask_execution_mode() -> str:
         print("2 - Use existing dataset for selected location")
         print("3 - Use existing datasets for ALL locations and ALL available profiles")
         print("4 - Generate IQC heatmaps from existing datasets (no metaheuristics)")
+        print("5 - Generate IQC heatmaps AFTER interventions (from saved metaheuristic results)")
         choice = input("Enter option number: ").strip()
-        if choice in {'1', '2', '3', '4'}:
+        if choice in {'1', '2', '3', '4', '5'}:
             return choice
-        print("Invalid option. Choose 1, 2, 3, or 4.")
+        print("Invalid option. Choose 1, 2, 3, 4, or 5.")
 
 
 def _select_locations_for_mode1() -> list:
@@ -476,6 +477,17 @@ def run_cli() -> None:
             selected_locations=selected_locations,
             profile_keys=[key for key, _ in profiles_to_run],
             h3_resolution=H3_RESOLUTION,
+            distance=DISTANCE,
+            network_type=NETWORK_TYPE,
+        )
+        print('Done.')
+        return
+
+    if execution_mode == '5':
+        from .map_mode import run_after_intervention_map_generation
+        run_after_intervention_map_generation(
+            selected_locations=selected_locations,
+            profile_keys=[key for key, _ in profiles_to_run],
             distance=DISTANCE,
             network_type=NETWORK_TYPE,
         )
